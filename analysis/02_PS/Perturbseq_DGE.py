@@ -30,11 +30,11 @@ os.chdir(gitdir)
 
 # search for controls
 controls = [f.split('/')[-1].split('.')[1] for f in glob(
-    f'PerturbSeq/per_perturbation/target.INTERGENIC_CONTROL-*.h5ad')]
+    f'PerturbSeq/per_perturbation/cells/target.INTERGENIC_CONTROL-*.h5ad')]
 
 # search for samples
 samples = [f.split('/')[-1].split('.')[1] for f in sorted(glob(
-    f'PerturbSeq/per_perturbation/target.*.h5ad'))]
+    f'PerturbSeq/per_perturbation/cells/target.*.h5ad'))]
 samples = [s for s in samples if not s in controls]
 
 # subset controls and format dataset
@@ -43,11 +43,11 @@ n_control_constructs = 20
 controls = [str(x) for x in list(rng.choice(controls, n_control_constructs, replace=False))]
 for target in tqdm(controls, desc='loading controls'):
     if target == controls[0]:
-        adata_ctrl = sc.read_h5ad(f'PerturbSeq/per_perturbation/target.{target}.h5ad')
+        adata_ctrl = sc.read_h5ad(f'PerturbSeq/per_perturbation/cells/target.{target}.h5ad')
     else:
         adata_ctrl = ad.concat([
             adata_ctrl, 
-            sc.read_h5ad(f'PerturbSeq/per_perturbation/target.{target}.h5ad')
+            sc.read_h5ad(f'PerturbSeq/per_perturbation/cells/target.{target}.h5ad')
         ])
 adata_ctrl.X = adata_ctrl.layers['counts'].todense()
 adata_ctrl.obs['target'] = adata_ctrl.obs['target'].cat.add_categories('CONTROL')
@@ -57,14 +57,14 @@ adata_ctrl.obs['target'] = 'CONTROL'
 def run_DGE(target, overwrite = False):
     
     
-    if (not overwrite) & os.path.exists(f'PerturbSeq/per_perturbation/DGE.{target}.csv'):
+    if (not overwrite) & os.path.exists(f'PerturbSeq/per_perturbation/DGE/{target}.csv'):
         print(f'target {target} already completed')
         return None
     elif target in ['SEPHS2_SEPHS1','TLN1','TRAPPC6B_TRAPPC6A']: # problem with a couple samples...
         return None
     else:
         print(f"processing {target}")
-    adata_target = sc.read_h5ad(f'PerturbSeq/per_perturbation/target.{target}.h5ad')
+    adata_target = sc.read_h5ad(f'PerturbSeq/per_perturbation/cells/target.{target}.h5ad')
     adata_target.X = adata_target.layers['counts'].todense()
     
     adata = ad.concat([adata_target, adata_ctrl])
@@ -89,7 +89,7 @@ def run_DGE(target, overwrite = False):
     stat_res.summary()
     
     results_df = stat_res.results_df
-    results_df.to_csv(f'PerturbSeq/per_perturbation/DGE.{target}.csv')
+    results_df.to_csv(f'PerturbSeq/per_perturbation/DGE/{target}.csv')
     
     dc.pl.volcano(results_df, x="log2FoldChange", y="pvalue", top=10, figsize=(3.5,3.5))
     plt.title(f"{target} vs ctrl")

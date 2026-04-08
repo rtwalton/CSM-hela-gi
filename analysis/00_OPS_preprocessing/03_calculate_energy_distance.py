@@ -136,7 +136,7 @@ dist_df.to_csv('/mnt/disks/ops1/hela-gi/datasets/OPS_edist_from_control.csv')
 ###############################################################################################################
 ## if we haven't failed yet, move on to try and do the same for Perturb-seq
 print('loading Perturb-seq data')
-files = sorted(glob('PerturbSeq/per_perturbation/target.*.h5ad'))
+files = sorted(glob('PerturbSeq/per_perturbation/cells/target.*.h5ad'))
 adata = ad.concat([sc.read_h5ad(f) for f in files])
 
 # overwrite 'target' from 'contstruct_id' to make pseudogene controls (OR, intergenic, and nontargeting control)
