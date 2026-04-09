@@ -30,10 +30,15 @@ os.makedirs(figures_dir, exist_ok=True)
 # --------------------------------------------------------------------------
 controls = [f.split('/')[-1].split('.')[1] for f in glob(
     os.path.join(PS_data_dir, 'per_perturbation/cells/target.INTERGENIC_CONTROL-*.h5ad'))]
+# we will not use nontargeting and olfactory receptor controls for DGE
+nt_controls = [f.split('/')[-1].split('.')[1] for f in glob(
+    os.path.join(PS_data_dir, 'per_perturbation/cells/target.NONTARGETING_CONTROL-*.h5ad'))]
+or_controls = [f.split('/')[-1].split('.')[1] for f in glob(
+    os.path.join(PS_data_dir, 'per_perturbation/cells/target.OR*-v1.h5ad'))]
 
 samples = [f.split('/')[-1].split('.')[1] for f in sorted(glob(
      os.path.join(PS_data_dir, 'per_perturbation/cells/target.*.h5ad')))]
-samples = [s for s in samples if s not in controls]
+samples = [s for s in samples if s not in controls + nt_controls + or_controls]
 
 ## can subsample controls to use less memory
 # rng = np.random.default_rng(seed=0)
@@ -217,7 +222,7 @@ SKIP_TARGETS = {'SEPHS2_SEPHS1', 'TLN1', 'TRAPPC6B_TRAPPC6A'}
 def run_DGE(target, overwrite=False, min_cells=10):
     out_path =  os.path.join(PS_data_dir, f'per_perturbation/DGE/{target}.csv')
 
-    if not overwrite and os.path.exists(out_path):
+    if not overwrite and os.path.exists(out_path) and os.path.exists(os.path.join(figures_dir, f'{target}.pdf')):
         return None
     if target in SKIP_TARGETS:
         return None
@@ -263,7 +268,7 @@ def run_DGE(target, overwrite=False, min_cells=10):
 # Run
 # --------------------------------------------------------------------------
 if __name__ == '__main__':
-    n_workers = min(8, os.cpu_count())
+    n_workers = int(os.cpu_count()/2)
     print(f'Running DGE for {len(samples)} perturbations across {n_workers} workers')
 
     with Pool(n_workers, initializer=_init_worker) as pool:
