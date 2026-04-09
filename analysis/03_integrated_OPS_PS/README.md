@@ -1,0 +1,82 @@
+# 03_integrated_OPS_PS — Cross-Modality Integration & GI Quantification
+
+Integrates OPS morphological profiles, Perturb-seq transcriptomics, and viability measurements to quantify genetic interactions (GI) and generate per-combination summary figures.
+
+---
+
+## `01_OPS_perturbseq_viability_integration.ipynb`
+
+Merges all three data modalities into a unified per-perturbation feature matrix. Largest notebook in the pipeline (~579k lines).
+
+**Inputs:**
+- OPS per-perturbation data (PCA coordinates + z-scored morphological features)
+- Perturb-seq per-perturbation data (z-scored gene expression)
+- Viability measurements (cell proliferation / survival for DKOs)
+
+**Operations:**
+1. Load and format OPS z-scored features
+2. Load and format Perturb-seq z-scored GEX
+3. Align perturbation nomenclature across modalities
+4. Scale modalities to comparable ranges
+5. Concatenate into a combined feature matrix keyed by perturbation ID
+6. Annotate with viability metadata (fitness scores, GI labels)
+
+**Output:** Merged AnnData object combining all three modalities
+
+---
+
+## `02_dimensionality_reduction.ipynb`
+
+Applies dimensionality reduction to the integrated OPS + Perturb-seq feature matrix.
+
+**Methods:** PCA, PHATE
+
+**Output:** Embedding coordinates stored in AnnData `.obsm` for downstream visualization
+
+---
+
+## `03_predict_viability_from_high_content.ipynb`
+
+Trains machine learning models to predict cell viability from OPS or Perturb-seq profiles.
+
+**Approach:**
+1. Use OPS / PS feature vectors as predictors; viability LFC as target
+2. Train linear models and RandomForest regressors with cross-validation
+3. Evaluate with R² and Pearson correlation
+
+**Output:** Model performance
+
+---
+
+## `04_genetic_interaction_quantification.ipynb`
+
+Quantifies genetic interaction strength across OPS, Perturb-seq, and viability modalities.
+
+**Output:**
+- `figures/GI_quantification_combo/<COMBO>.pdf`
+- GI quantification tables
+- Comparison with literature-curated GI labels
+
+---
+
+## `05_genetic_interaction_cosine_similarity_clustermap.ipynb`
+
+Generates cosine similarity heatmaps and clustermaps of phenotypic profiles across gene combinations.
+
+**Operations:**
+1. Compute pairwise cosine similarity between perturbation profile vectors
+2. Hierarchical clustering with dendrograms
+3. Separate maps for OPS, Perturb-seq, and combined modalities
+
+**Outputs:**
+- `figures/cosine_heatmap/<COMBO>_OPS_cosine_heatmap.pdf`
+- `figures/cosine_heatmap/<COMBO>_PS_cosine_heatmap.pdf`
+- `figures/cosine_heatmap/<COMBO>_combined_cosine_heatmap.pdf`
+
+---
+
+## `06_PHATE_plots.ipynb`
+
+PHATE visualizations of integrated OPS + Perturb-seq single-cell data per combination.
+
+**Output:** `figures/PHATE_combo/<COMBO>_PHATE.pdf`
