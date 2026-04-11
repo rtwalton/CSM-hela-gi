@@ -73,6 +73,7 @@ ACCENT     = (0.80, 0.88, 1.00)
 # Each tuple: (path_template, short_title, caption_text)
 # Placeholders {g1}, {g2}, {combo} are substituted per-combination at runtime.
 FIGURES = [
+    # ── Overview ──────────────────────────────────────────────────────────────
     (
         "PHATE_combo/{combo}_PHATE.pdf",
         "PHATE Embedding",
@@ -84,28 +85,43 @@ FIGURES = [
         "Dot plot of normalized morphological features for {g1}, {g2}, and {g1}_{g2} across OPS measurements.",
     ),
     (
-        "DGE_combo/{combo}_DEG_venn.pdf",
-        "DEG Venn Diagram",
-        (
-            "Venn diagram of DEGs (adj. p < 0.05, |log2FC| > 0.5) in {g1}, {g2}, "
-            "and {g1}_{g2} versus intergenic controls. "
-        ),
+        "GI_quantification_combo/{combo}.pdf",
+        "GI Quantification",
+        "Quantification of GI additivity across viability, OPS, Perturb-seq, and combined screens.",
     ),
     (
-        "DGE_combo/{combo}_DEG_nonoverlapping_GSEA.pdf",
-        "Non-overlapping GSEA",
-        (
-            "GSEA of DEGs unique to {g1}_{g2} DKO - not shared with {g1} or {g2} alone."
-        ),
+        "DGE_combo/{combo}_DEG_venn.pdf",
+        "DEG Venn Diagram",
+        "Venn diagram of DEGs (adj. p < 0.05, |log2FC| > 0.5) in {g1}, {g2}, and {g1}_{g2} vs. intergenic controls.",
+    ),
+    # ── Volcano plots ─────────────────────────────────────────────────────────
+    (
+        "DGE_volcano/{g1}.pdf",
+        "{g1} Volcano",
+        "Volcano plot of differential gene expression for {g1} vs. intergenic controls.",
+    ),
+    (
+        "DGE_volcano/{g2}.pdf",
+        "{g2} Volcano",
+        "Volcano plot of differential gene expression for {g2} vs. intergenic controls.",
     ),
     (
         "DGE_volcano/{combo}.pdf",
-        "DGE Volcano",
-        (
-            "Volcano plot of differential gene expression for {g1}_{g2} DKO vs. intergenic "
-            "controls. x-axis: log2 fold change; y-axis: -log10(adj. p-value). "
-        ),
+        "{g1}_{g2} Volcano",
+        "Volcano plot of differential gene expression for {g1}_{g2} DKO vs. intergenic controls.",
     ),
+    # ── GSEA ──────────────────────────────────────────────────────────────────
+    (
+        "DGE_combo/{combo}_up_DEG_nonoverlapping_GSEA.pdf",
+        "GSEA Upregulated",
+        "GSEA of upregulated DEGs unique to {g1}_{g2} DKO - not shared with {g1} or {g2} alone.",
+    ),
+    (
+        "DGE_combo/{combo}_down_DEG_nonoverlapping_GSEA.pdf",
+        "GSEA Downregulated",
+        "GSEA of downregulated DEGs unique to {g1}_{g2} DKO - not shared with {g1} or {g2} alone.",
+    ),
+    # ── Cosine similarity heatmaps ────────────────────────────────────────────
     (
         "cosine_heatmap/{combo}_OPS_cosine_heatmap.pdf",
         "OPS Cosine Similarity",
@@ -113,27 +129,13 @@ FIGURES = [
     ),
     (
         "cosine_heatmap/{combo}_PS_cosine_heatmap.pdf",
-        "Perturb-seq Cosine Similarity",
-        (
-            "Pairwise cosine similarity between Perturb-seq (PS) transcriptomic profiles "
-            "of {g1}, {g2}, and {g1}_{g2}."
-        ),
+        "PS Cosine Similarity",
+        "Pairwise cosine similarity between Perturb-seq transcriptomic profiles of {g1}, {g2}, and {g1}_{g2}.",
     ),
     (
         "cosine_heatmap/{combo}_combined_cosine_heatmap.pdf",
         "Combined Cosine Similarity",
-        (
-            "Pairwise cosine similarity integrating OPS and Perturb-seq profiles for "
-            "{g1}, {g2}, and {g1}_{g2}."
-        ),
-    ),
-    (
-        "GI_quantification_combo/{combo}.pdf",
-        "GI Quantification",
-        (
-            "Quantification of GI additivity across viability, OPS, Perturb-seq, "
-            "and combined high-content screens."
-        ),
+        "Pairwise cosine similarity integrating OPS and Perturb-seq profiles for {g1}, {g2}, and {g1}_{g2}.",
     ),
 ]
 
@@ -164,7 +166,11 @@ def _grid_dims(n):
         return 2, 2
     if n <= 6:
         return 3, 2
-    return 4, 2   # 7-8 figures; any empty cells are left blank
+    if n <= 8:
+        return 4, 2
+    if n <= 9:
+        return 3, 3
+    return 4, 3   # up to 12 figures; any empty cells are left blank
 
 
 def _cell_rects(n, grid_x0, grid_y0, grid_x1, grid_y1):
@@ -200,7 +206,9 @@ def _phate_featured_rects(n, phate_pos, gx0, gy0, gx1, gy1):
     Non-PHATE figures are assigned to slots A-H in the order they appear in
     available; any trailing slots are left unused (blank).
     """
-    n_cols, n_rows = 4, 3
+    # Use 5-column grid for 10+ figures, 4-column for up to 9
+    n_cols = 5 if n >= 10 else 4
+    n_rows = 3
     cw = (gx1 - gx0 - (n_cols - 1) * GAP) / n_cols
     ch = (gy1 - gy0 - (n_rows - 1) * GAP) / n_rows
 
@@ -216,12 +224,20 @@ def _phate_featured_rects(n, phate_pos, gx0, gy0, gx1, gy1):
     phate_rect = rect_at(0, 0, rspan=2, cspan=2)
 
     # Reading-order slots not covered by the PHATE 2x2 block
-    regular_slots = [
-        rect_at(0, 2), rect_at(0, 3),   # A, B
-        rect_at(1, 2), rect_at(1, 3),   # C, D
-        rect_at(2, 0), rect_at(2, 1),   # E, F
-        rect_at(2, 2), rect_at(2, 3),   # G, H
-    ]
+    if n_cols == 5:
+        regular_slots = [
+            rect_at(0, 2), rect_at(0, 3), rect_at(0, 4),   # A, B, C
+            rect_at(1, 2), rect_at(1, 3), rect_at(1, 4),   # D, E, F
+            rect_at(2, 0), rect_at(2, 1), rect_at(2, 2),   # G, H, I
+            rect_at(2, 3), rect_at(2, 4),                   # J, K
+        ]
+    else:
+        regular_slots = [
+            rect_at(0, 2), rect_at(0, 3),   # A, B
+            rect_at(1, 2), rect_at(1, 3),   # C, D
+            rect_at(2, 0), rect_at(2, 1),   # E, F
+            rect_at(2, 2), rect_at(2, 3),   # G, H
+        ]
 
     result = []
     reg_iter = iter(regular_slots)
@@ -354,8 +370,9 @@ def assemble_combination(combo):
     g1, g2 = combo.split("_", 1)
     output_path = OUTPUT_DIR / f"{combo}_summary.pdf"
 
+    _fmt = dict(g1=g1, g2=g2, combo=f"{g1}_{g2}")
     available = [
-        (path, short_title, caption)
+        (path, short_title.format(**_fmt), caption)
         for tmpl, short_title, caption in FIGURES
         if (path := _resolve(tmpl, g1, g2)).exists()
     ]
