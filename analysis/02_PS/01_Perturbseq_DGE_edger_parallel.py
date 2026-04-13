@@ -184,12 +184,12 @@ def run_edger_qlf(counts_matrix, meta_df, target_name, gene_names):
 # Volcano plot (minimal, no decoupler dependency)
 # --------------------------------------------------------------------------
 def volcano_plot(results_df, title, out_path, top=10,
-                 lfc_col='logFC', fdr_col='FDR'):
+                 lfc_col='logFC', fdr_col='FDR', LFC_threshold=0.5, FDR_threshold=0.05):
     fig, ax = plt.subplots(figsize=(3.5, 3.5))
 
     log10fdr = -np.log10(results_df[fdr_col].clip(lower=1e-300))
     lfc = results_df[lfc_col]
-    sig = results_df[fdr_col] < 0.05
+    sig = results_df[fdr_col] < FDR_threshold
     up   = sig & (lfc > 0)
     down = sig & (lfc < 0)
 
@@ -197,15 +197,19 @@ def volcano_plot(results_df, title, out_path, top=10,
     ax.scatter(lfc[up],   log10fdr[up],   s=6, alpha=0.7, color='steelblue', linewidths=0)
     ax.scatter(lfc[down], log10fdr[down], s=6, alpha=0.7, color='firebrick',  linewidths=0)
 
-    # Label top hits by FDR
-    top_genes = results_df.nsmallest(top, fdr_col).index
+    # Label top up- and down-regulated genes by FDR, restricted to genes passing both cutoffs
+    sig_dge = results_df[(results_df[fdr_col] < FDR_threshold) & (results_df[lfc_col].abs() > LFC_threshold)]
+    top_genes = pd.concat([
+        sig_dge[sig_dge[lfc_col] > 0].nsmallest(top, fdr_col),
+        sig_dge[sig_dge[lfc_col] < 0].nsmallest(top, fdr_col),
+    ]).index
     for gene in top_genes:
         ax.annotate(gene, xy=(lfc[gene], log10fdr[gene]),
                     fontsize=5, ha='center', va='bottom')
 
-    ax.axhline(-np.log10(0.05), color='black', linestyle='--', linewidth=0.5)
-    ax.axvline(-1, color='black', linestyle='--', linewidth=0.5)
-    ax.axvline(1, color='black', linestyle='--', linewidth=0.5)
+    ax.axhline(-np.log10(FDR_threshold), color='black', linestyle='--', linewidth=0.5)
+    ax.axvline(-LFC_threshold, color='black', linestyle='--', linewidth=0.5)
+    ax.axvline(LFC_threshold, color='black', linestyle='--', linewidth=0.5)
     ax.set_xlabel('log2 Fold Change')
     ax.set_ylabel('-log10(FDR)')
     ax.set_title(title, fontsize=8)
