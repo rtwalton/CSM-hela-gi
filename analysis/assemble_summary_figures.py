@@ -110,16 +110,16 @@ FIGURES = [
         "{g1}_{g2} Volcano",
         "Volcano plot of differential gene expression for {g1}_{g2} DKO vs. intergenic controls.",
     ),
-    # ── GSEA ──────────────────────────────────────────────────────────────────
+    # ── GO Enrichment ─────────────────────────────────────────────────────────
     (
         "DGE_combo/{combo}_up_DEG_nonoverlapping_GSEA.pdf",
-        "GSEA Upregulated",
-        "GSEA of upregulated DEGs unique to {g1}_{g2} DKO - not shared with {g1} or {g2} alone.",
+        "GO enrichment of Upregulated",
+        "GO of upregulated DEGs unique to {g1}_{g2} DKO - not shared with {g1} or {g2} alone.",
     ),
     (
         "DGE_combo/{combo}_down_DEG_nonoverlapping_GSEA.pdf",
-        "GSEA Downregulated",
-        "GSEA of downregulated DEGs unique to {g1}_{g2} DKO - not shared with {g1} or {g2} alone.",
+        "GO enrichment of Downregulated",
+        "GO enrichment of downregulated DEGs unique to {g1}_{g2} DKO - not shared with {g1} or {g2} alone.",
     ),
     # ── Cosine similarity heatmaps ────────────────────────────────────────────
     (
