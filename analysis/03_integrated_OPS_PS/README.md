@@ -59,6 +59,24 @@ Quantifies genetic interaction strength across OPS, Perturb-seq, and viability m
 
 ---
 
+## `04B_genetic_interaction_quantification_per_construct.ipynb`
+
+Repeats the GI quantification from `04_genetic_interaction_quantification.ipynb` at construct (guide RNA) granularity rather than gene-level, to assess consistency across guide variants.
+
+**Construct mapping:** 8 combination constructs (v1–v8) map to 4 single-gene construct versions per gene (v1–v4) via a fixed pairing table.
+
+**Inputs:** `datasets/combined_dimensionality_reduction_by_construct.h5ad` — AnnData aggregated at construct level with OPS, PS, and combined PCA embeddings
+
+**Operations:**
+1. Load top 50 PCs per dataset at construct resolution
+2. Compute GI metrics (distances, cosine similarities) per construct pair
+3. Aggregate across constructs targeting the same gene combination
+4. Assess within-combination consistency as a data quality metric
+
+**Output:** Per-construct GI quantification tables; consistency plots across guide variants
+
+---
+
 ## `05_genetic_interaction_cosine_similarity_clustermap.ipynb`
 
 Generates cosine similarity heatmaps and clustermaps of phenotypic profiles across gene combinations.

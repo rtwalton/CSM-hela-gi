@@ -9,9 +9,11 @@ analysis/
 ├── 00_OPS_preprocessing/       OPS image feature preprocessing
 ├── 00_PS_preprocessing/        Perturb-seq preprocessing
 ├── 01_OPS/                     OPS morphological analysis & visualization
+├── 01_viability/               Viability assay NGS analysis
 ├── 02_PS/                      Perturb-seq DGE and visualization
 ├── 03_integrated_OPS_PS/       Cross-modality integration and GI quantification
 ├── utils.py                    Shared utility functions
+dataset
 └── assemble_summary_figures.py Per-combination summary PDF assembly
 ```
 
