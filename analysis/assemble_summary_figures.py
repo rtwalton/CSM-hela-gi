@@ -31,19 +31,24 @@ Usage
 
 Output
 ------
-    /mnt/disks/ops1/CSM-hela-gi/figures/summary_figures/<GENE1_GENE2>_summary.pdf
+    <repo root of this checkout>/figures/summary_figures/<GENE1_GENE2>_summary.pdf
 """
 
 import argparse
 import math
 import re
 import sys
+import subprocess
 from pathlib import Path
 
 import fitz  # PyMuPDF  — install with: pip install pymupdf
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
-FIGURES_DIR = Path("/mnt/disks/ops1/CSM-hela-gi/figures")
+REPO_ROOT = Path(subprocess.run(
+    ["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--show-toplevel"],
+    capture_output=True, text=True, check=True,
+).stdout.strip())
+FIGURES_DIR = REPO_ROOT / "figures"
 OUTPUT_DIR  = FIGURES_DIR / "summary_figures"
 
 # ── Page dimensions (A4 landscape in points; 1 pt = 1/72 inch) ────────────────
