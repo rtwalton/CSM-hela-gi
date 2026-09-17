@@ -6,7 +6,7 @@ dual-guide filter to every target AND to the pooled intergenic controls (the ori
 script filtered the DKO cells only). This wrapper just runs that script with --targets set to the gold
 standards; any extra arguments are passed through (e.g. --sequential, --overwrite).
 
-    /mnt/disks/ops1/sc_env_edger/bin/python3 analysis/02_PS/01B_Perturbseq_DGE_edger_both_guide_only.py
+    /mnt/disks/ops1/sc_env_edger/bin/python3 analysis/02_PS/01a_Perturbseq_DGE_edger_both_guide_only.py
 """
 import importlib.util
 import os

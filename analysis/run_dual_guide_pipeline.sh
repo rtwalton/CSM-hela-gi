@@ -107,7 +107,7 @@ if stage 3; then
     # (hardcoded gene-name contrasts picked ad hoc in earlier sessions, e.g. BYSL vs
     # MPHOSPH10, that don't match whatever `targets` list is set at the top of the
     # notebook) and is not meant to run unattended end-to-end; skipped here by design.
-    run_nb analysis/02_PS/03B_perturbseq_single_cell_visualization_and_GSEA_GI.ipynb
+    run_nb analysis/02_PS/03a_perturbseq_single_cell_visualization_and_GSEA_GI.ipynb
     run_nb analysis/02_PS/04_DGE_guide_call_comparison.ipynb
 fi
 
