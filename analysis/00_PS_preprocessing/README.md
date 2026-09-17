@@ -145,3 +145,31 @@ file's `category` column is carried through to both tables for downstream contro
 (5,975 constructs / 1,441 perturbations, 645,354 dual-guide cells)
 
 **Dependencies:** pandas, numpy, h5py, tqdm
+
+---
+
+## `11b_ps_preprocessing_sankey_dual_guide_table.py` / `11_ps_preprocessing_sankey_dual_guide.py`
+
+Flow diagram of where cells are lost in preprocessing, for the dual-guide-only branch
+(1,279,404 CellRanger-called → 645,354 dual-guide cells). Run `11b` first: it tabulates the
+node values into a CSV, which `11` then renders. Node values through the pair-correctness split
+are reproduced from `figures/PS_preprocessing_QC/ps_preprocessing_sankey_data.md`; unlike that
+master figure, singlets are a discard branch here, since this branch requires both designed
+sgRNAs to be called.
+
+The terminal count is measured **per cell** over the per-target h5ads with
+`single_guide == 'False'`, so it matches `10_perturbseq_cell_count_summaries.py` exactly.
+Note it does *not* match `datasets/PS/construct_averaged.h5ad` `obs['cell_count'].sum()`
+(645,353): that pseudobulk object has no row for `PRELID3B_PRELID3A_v6_6`, whose single
+dual-guide cell cannot form a profile. Both numbers are right for their own purpose — use the
+per-cell count for cell-flow and coverage figures, the pseudobulk sum for pseudobulk analyses.
+
+**Inputs:**
+- `figures/PS_preprocessing_QC/ps_preprocessing_sankey_data.md` (node values, transcribed as constants)
+- `figures/PS_preprocessing_QC/ps_preprocessing_sankey_dual_guide_data.csv` (written by `11b`, read by `11`)
+
+**Outputs:**
+- `figures/PS_preprocessing_QC/ps_preprocessing_sankey_dual_guide_data.csv`
+- `figures/PS_preprocessing_QC/ps_preprocessing_sankey_dual_guide.{pdf,png}`
+
+**Dependencies:** pandas, plotly, kaleido
