@@ -106,9 +106,38 @@ Distribution of cells recovered per perturbation in the optical pooled screen, a
 construct and gene-target level, split into single-gene targets, combination targets, and controls.
 
 **Inputs:** `datasets/cell_count_summaries/OPS_cell_counts_per_{construct,gene}.csv`
+(built by `09_OPS_cell_count_summaries.py`)
 
 **Outputs:**
 - `figures/cell_coverage/OPS_cell_coverage_histogram.pdf`
 - `figures/cell_coverage/OPS_cell_coverage_histogram_per_construct.pdf`
 
 **Dependencies:** pandas, numpy, matplotlib, seaborn
+
+---
+
+## `09_OPS_cell_count_summaries.py`
+
+Builds the OPS cell count summary tables the coverage histograms read. Counts come from the
+`cell_count` column of the brieflow `CeCl-all` aggregate feature tables (the unfiltered cell
+class); only the id and count columns are read, as the full tables are ~500M each.
+
+Each control spacer is kept as its own construct rather than pooled: brieflow labels the
+olfactory controls with 29 `olfactory_receptors_pseudogene_NN` pools (115 barcodes) and the
+nontargeting/intergenic controls with 50 more, so the design file is joined on
+`iBAR_2 == construct_barcode` (exact 5995/5995 match) to recover each spacer's real target.
+`OR4F29` is in the library both as a screened gene and as an OR control spacer; the control
+copy is suffixed `_OR_CONTROL` to keep the two from summing together. Gene-level counts are
+cross-checked against brieflow's own `features_genes.tsv` on all 1,441 shared perturbations.
+
+Also carries the design file's `category` column through to both tables, so downstream
+plotting identifies controls from that rather than by pattern-matching perturbation names.
+
+**Inputs:**
+- `datasets/OPS/brieflow_output/aggregate/tsvs/CeCl-all_*__features_{constructs,genes}.tsv`
+- `datasets/HeLa_combo_library_design.20240624-115737.csv`
+
+**Outputs:** `datasets/cell_count_summaries/OPS_cell_counts_per_{construct,gene}.csv`
+(5,995 constructs / 1,442 perturbations, 3,718,861 cells)
+
+**Dependencies:** pandas

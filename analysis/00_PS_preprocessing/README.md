@@ -110,9 +110,38 @@ cells recovered per perturbation, at both the construct and gene-target level, s
 single-gene targets, combination targets, and controls.
 
 **Inputs:** `datasets/cell_count_summaries/PerturbSeq_cell_counts_per_{construct,gene}.csv`
+(built by `10_perturbseq_cell_count_summaries.py`)
 
 **Outputs:**
 - `figures/cell_coverage/PerturbSeq_cell_coverage_histogram.pdf`
 - `figures/cell_coverage/PerturbSeq_cell_coverage_histogram_per_construct.pdf`
 
 **Dependencies:** pandas, numpy, matplotlib, seaborn
+
+---
+
+## `10_perturbseq_cell_count_summaries.py`
+
+Builds the Perturb-seq cell count summary tables the coverage histograms read. Counts rows of
+`obs` per `construct_id` across the 1441 per-target single-cell h5ads in
+`/mnt/disks/ops1/hela-gi/PerturbSeq/per_perturbation/cells` (24 GEM groups). Reads `obs` only,
+via h5py rather than anndata, because the expression matrices total ~299G.
+
+**Dual-guide cells only** — cells with one detected guide are dropped (784,543 → 645,354),
+matching the `PS-dual-guide-only` re-run. Note `single_guide` is a *string* categorical
+('True'/'False'), so `obs['single_guide'] == False` silently matches nothing; the script
+compares as a string and asserts equivalence with `num_features == 1`.
+
+Each control spacer is kept as its own construct: the per-target files already name them
+individually (`INTERGENIC_CONTROL-v1`, `NONTARGETING_CONTROL-v1`, `OR10A2-v1`; 298 total),
+so the `*_pseudogene_NN` pooling the older tables applied is simply not performed. The design
+file's `category` column is carried through to both tables for downstream control detection.
+
+**Inputs:**
+- `/mnt/disks/ops1/hela-gi/PerturbSeq/per_perturbation/cells/target.*.h5ad`
+- `datasets/HeLa_combo_library_design.20240624-115737.csv`
+
+**Outputs:** `datasets/cell_count_summaries/PerturbSeq_cell_counts_per_{construct,gene}.csv`
+(5,975 constructs / 1,441 perturbations, 645,354 dual-guide cells)
+
+**Dependencies:** pandas, numpy, h5py, tqdm
