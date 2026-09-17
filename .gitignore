@@ -27,7 +27,6 @@ analysis/03_integrated_OPS_PS/04_genetic_interaction_quantification_olfactory_nu
 analysis/03_integrated_OPS_PS/04B_genetic_interaction_norman_model.ipynb
 datasets/genetic_interaction_quantification_norman_model.csv
 datasets/*olfactory*.csv
-analysis/ps_guide_dose.py
 
 # Ad hoc collaborator scratch analysis, not part of the numbered pipeline
 manuel/
