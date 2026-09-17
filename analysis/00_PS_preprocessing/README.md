@@ -93,3 +93,26 @@ Computes energy distances for Perturb-seq transcriptomic profiles relative to in
 **Output:** `datasets/Perturbseq_edist_from_control.csv`
 
 **Dependencies:** pandas, numpy, anndata, scanpy, scperturb, sklearn
+
+---
+
+## `07_recover_recombinant_cells.py` / `08_recombinant_gex.py`
+
+Recover and characterize recombined dual-guide cells (guide pairs that do not match any designed
+construct) from the cellranger outputs, then compare their gene expression to designed constructs.
+
+---
+
+## `09_perturbseq_cell_coverage_histograms.ipynb`
+
+Perturb-seq analogue of `analysis/01_OPS/08_OPS_cell_coverage_histograms.ipynb`: distribution of
+cells recovered per perturbation, at both the construct and gene-target level, split into
+single-gene targets, combination targets, and controls.
+
+**Inputs:** `datasets/cell_count_summaries/PerturbSeq_cell_counts_per_{construct,gene}.csv`
+
+**Outputs:**
+- `figures/cell_coverage/PerturbSeq_cell_coverage_histogram.pdf`
+- `figures/cell_coverage/PerturbSeq_cell_coverage_histogram_per_construct.pdf`
+
+**Dependencies:** pandas, numpy, matplotlib, seaborn

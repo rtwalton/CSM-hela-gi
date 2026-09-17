@@ -97,3 +97,18 @@ Genetic interaction-focused extension of `07_OPS_single_cell_visualization.ipynb
 **Output:** PHATE embeddings per combination colored by genetic interaction status
 
 **Dependencies:** pandas, numpy, scanpy, anndata, phate, matplotlib, plotly
+
+---
+
+## `08_OPS_cell_coverage_histograms.ipynb`
+
+Distribution of cells recovered per perturbation in the optical pooled screen, at both the
+construct and gene-target level, split into single-gene targets, combination targets, and controls.
+
+**Inputs:** `datasets/cell_count_summaries/OPS_cell_counts_per_{construct,gene}.csv`
+
+**Outputs:**
+- `figures/cell_coverage/OPS_cell_coverage_histogram.pdf`
+- `figures/cell_coverage/OPS_cell_coverage_histogram_per_construct.pdf`
+
+**Dependencies:** pandas, numpy, matplotlib, seaborn
