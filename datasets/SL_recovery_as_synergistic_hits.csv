@@ -1,0 +1,9 @@
+metric,null,syn hits,SL recovered,% SL recovered,non-SL syn hits,precision %
+OPS GI parallel (z),intergenic-control null,44,35,46.05263157894737,9,79.54545454545455
+OPS GI parallel (z),no-viability-interaction null,16,15,19.736842105263158,1,93.75
+Perturb-seq GI parallel (z),intergenic-control null,57,35,46.05263157894737,22,61.40350877192982
+Perturb-seq GI parallel (z),no-viability-interaction null,13,8,10.526315789473685,5,61.53846153846154
+combined GI parallel (z),intergenic-control null,65,45,59.21052631578947,20,69.23076923076923
+combined GI parallel (z),no-viability-interaction null,16,12,15.789473684210526,4,75.0
+viability ΔzLFC (z),intergenic-control null,42,36,47.36842105263158,6,85.71428571428571
+viability ΔzLFC (z),no-viability-interaction null,13,13,17.105263157894736,0,100.0
