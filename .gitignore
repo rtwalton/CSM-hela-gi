@@ -29,3 +29,6 @@ analysis/03_integrated_OPS_PS/04B_genetic_interaction_norman_model.ipynb
 # Ad hoc collaborator scratch analysis, not part of the numbered pipeline
 manuel/
 analysis/map_kegel_labels.ipynb
+
+# Dual-guide pipeline run logs
+logs/
