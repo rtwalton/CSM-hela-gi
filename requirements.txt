@@ -1,0 +1,61 @@
+# sc_env4 — default environment for this pipeline (Python 3.12.9)
+#   /mnt/disks/ops1/sc_env4/bin/python3
+#
+# Pinned to the versions the analysis was actually run with. Only packages
+# imported by analysis/ are listed; see `pip list` in the live env for the
+# full transitive set.
+#
+# Not in this env (see CLAUDE.md "Environments"):
+#   rpy2 + R/edgeR  -> sc_env_edger, for 02_PS/01_Perturbseq_DGE_edger_parallel.py
+#   pertpy          -> pertpy_env, for Mixscale analyses
+#   PyMuPDF (fitz)  -> not installed; needed by analysis/assemble_summary_figures.py
+#   ops             -> brieflow OPS package, not installed; used by some OPS notebooks
+
+# core
+numpy==2.1.3
+pandas==2.3.2
+scipy==1.15.2
+scikit-learn==1.5.2
+statsmodels==0.14.4
+natsort==8.4.0
+tqdm==4.67.1
+
+# single-cell
+scanpy==1.11.0
+anndata==0.12.9
+scperturb==0.1.0
+decoupler==2.1.1
+pydeseq2==0.5.2
+hotspotsc==1.1.3
+
+# dimensionality reduction / embedding
+phate==1.0.11
+umap-learn==0.5.7
+leidenalg==0.10.2
+igraph==0.11.8
+networkx==3.4.2
+numba==0.61.0
+
+# enrichment
+gseapy==1.1.10
+
+# io
+h5py==3.13.0
+hdf5plugin==5.1.0
+pyarrow==21.0.0
+
+# plotting
+matplotlib==3.10.1
+seaborn==0.13.2
+plotly==6.0.1
+kaleido==0.2.1
+matplotlib-venn==1.1.2
+UpSetPlot==0.9.0
+adjustText==1.3.0
+
+# notebooks
+jupyterlab==4.3.6
+nbconvert==7.16.6
+ipykernel==6.29.5
+ipython==9.0.2
+marimo==0.23.13
