@@ -8,12 +8,12 @@ Multi-modal genetic interaction screen in HeLa cells combining Optical Pooled Sc
 analysis/
 ├── 00_OPS_preprocessing/       OPS image feature preprocessing
 ├── 00_PS_preprocessing/        Perturb-seq preprocessing
+├── 00_viability/               Viability assay NGS analysis
 ├── 01_OPS/                     OPS morphological analysis & visualization
-├── 01_viability/               Viability assay NGS analysis
 ├── 02_PS/                      Perturb-seq DGE and visualization
 ├── 03_integrated_OPS_PS/       Cross-modality integration and GI quantification
+├── 04_GSK3AB_HeLa_vs_NPC/      GSK3A/B DKO compared across HeLa and NPC contexts
 ├── utils.py                    Shared utility functions
-dataset
 └── assemble_summary_figures.py Per-combination summary PDF assembly
 ```
 

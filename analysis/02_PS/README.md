@@ -16,6 +16,7 @@ from the first two are summarized under `07_library_wide_...` below.
 |---|---|---|
 | 01 | `01_Perturbseq_DGE_edger_parallel.py` | edgeR pseudobulk DGE, all targets |
 | 01a | `01a_Perturbseq_DGE_edger_both_guide_only.py` | wrapper: gold-standard DKOs only |
+| 01b | `01b_Perturbseq_DGE_scanpy.py` | scanpy per-cell Wilcoxon DGE, same cells/controls as 01 (method comparison) |
 | 02 | `02_Perturbseq_DGE_comparison.ipynb` | cross-perturbation DEG-set comparison (GI signatures) |
 | 03 | `03_perturbseq_single_cell_visualization_and_GSEA.ipynb` | single-cell embeddings + GSEA |
 | 03a | `03a_perturbseq_single_cell_visualization_and_GSEA_GI.ipynb` | GI-focused extension of 03 |
@@ -70,6 +71,35 @@ Convenience entry point that runs `01_Perturbseq_DGE_edger_parallel.py` with `--
 Superseded on the `PS-dual-guide-only` branch by `01_Perturbseq_DGE_edger_parallel.py` itself,
 which applies the dual-guide filter to every target **and** to the pooled intergenic controls
 (this script's original version filtered the DKO cells only).
+
+---
+
+## `01b_Perturbseq_DGE_scanpy.py`
+
+scanpy `rank_genes_groups` (per-cell Wilcoxon) DGE, deliberately matched to step 01's cells and
+controls so the two methods can be compared directly. Written to remove the edgeR-vs-scanpy confound
+from the HeLa-vs-NPC GSK3A/B comparison in `analysis/04_GSK3AB_HeLa_vs_NPC/` (NPC data is
+scanpy-derived); that directory is this script's only consumer.
+
+Runs on `sc_env4` — no rpy2/R needed, unlike step 01.
+
+**Matched to 01:** dual-guide cells only (via `ps_config.load_cells()`), the 100
+`INTERGENIC_CONTROL-*` targets pooled as one `CONTROL` group (no NONTARGETING), the `counts` layer,
+and `min_cells=10` per construct on the target.
+
+**Differs from 01 unavoidably:** tests per *cell* (496 vs 14,381 for the GSK3 DKO) rather than per
+*construct* pseudobulk (8 vs 100) — this is what makes it comparable to the NPC data; and applies no
+`filterByExpr`, so it tests ~2.1x more genes (23,532 vs 10,996).
+
+**Gotcha this script documents:** `.X` in these h5ad files is scaled/regressed data with NaNs
+(8,295 genes), negatives and infs — unusable for DGE. Both 01 and 01b read the `counts` layer.
+
+**Outputs:** `{PS_OUT_ROOT}/per_perturbation/DGE_scanpy/<TARGET>.csv`, plus
+`<TARGET>.downsampled.csv` when `--downsample-controls N` is given (controls outnumber a target
+~29:1; downsampling confirms calls are not an imbalance artifact), and `_run_summary.csv`.
+
+Defaults to the GSK3 DKO and both singles: `--targets GSK3B_GSK3A GSK3A GSK3B`. Note the DKO's repo
+name is `GSK3B_GSK3A`; the NPC data calls the same perturbation `GSK3A_B`.
 
 ---
 
