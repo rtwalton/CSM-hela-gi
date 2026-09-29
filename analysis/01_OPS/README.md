@@ -100,6 +100,14 @@ Genetic interaction-focused extension of `07_OPS_single_cell_visualization.ipynb
 
 ---
 
+## `07C_OPS_distance_from_control.py`
+
+**marimo** notebook (not Jupyter — run with `marimo edit`). Interactive per-combination view of
+single-cell distance from control in PCA space: dropdown selects the GI combination, a second
+widget sets how many control constructs to sample as the comparison baseline.
+
+---
+
 ## `08_OPS_cell_coverage_histograms.ipynb`
 
 Distribution of cells recovered per perturbation in the optical pooled screen, at both the

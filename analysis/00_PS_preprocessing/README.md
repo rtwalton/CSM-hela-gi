@@ -4,7 +4,7 @@ Quality control, demultiplexing, normalization, and per-perturbation splitting o
 
 ---
 
-## `01_perturbseq_fastq_demux_analysis.ipynb`
+## `01_perturbseq_fastq_demux_QC.ipynb`
 
 Initial QC of demultiplexed FASTQ output from the 10X 5′ library.
 

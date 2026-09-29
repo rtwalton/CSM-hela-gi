@@ -20,6 +20,7 @@ from the first two are summarized under `07_library_wide_...` below.
 | 02 | `02_Perturbseq_DGE_comparison.ipynb` | cross-perturbation DEG-set comparison (GI signatures) |
 | 03 | `03_perturbseq_single_cell_visualization_and_GSEA.ipynb` | single-cell embeddings + GSEA |
 | 03a | `03a_perturbseq_single_cell_visualization_and_GSEA_GI.ipynb` | GI-focused extension of 03 |
+| 03C | `03C_perturbseq_distance_from_control.py` | marimo: interactive per-combination distance from control |
 | 04 | `04_DGE_guide_call_comparison.ipynb` | dual- vs. single-guide DEG counts, 13 gold-standard DKOs |
 | 05 | `05_guide_umi_cell_table.py` | per-cell arm-resolved guide-dose table (gold-standard DKOs) |
 | 06 | `06_essential_gene_DGE_guide_call_comparison.ipynb` | same comparison, essential single-gene KOs |
@@ -147,6 +148,14 @@ Large notebook (~101k lines). Run by `analysis/run_dual_guide_pipeline.sh` stage
 - Visualizes condition-specific pathway activations on joint embeddings
 
 **Dependencies:** pandas, numpy, scanpy, anndata, phate, matplotlib, decoupler or gseapy
+
+---
+
+## `03C_perturbseq_distance_from_control.py`
+
+**marimo** notebook (not Jupyter — run with `marimo edit`). Perturb-seq counterpart to
+`analysis/01_OPS/07C_OPS_distance_from_control.py`: dropdown selects the GI combination, a second
+widget sets how many control constructs to sample as the comparison baseline.
 
 ---
 

@@ -1,4 +1,4 @@
-# 01_viability — Viability Assay NGS Analysis
+# 00_viability — Viability Assay NGS Analysis
 
 Quantifies cell fitness effects for each CRISPR perturbation from NGS-based proliferation assays (amplicon sequencing of guide barcodes at day 0 and day 14).
 
@@ -22,3 +22,22 @@ Computes log fold-change (LFC) fitness scores from guide barcode count data and 
 7. ROC analysis for synthetic lethal classification
 
 **Dependencies:** pandas, numpy, scipy, sklearn, matplotlib, seaborn
+
+---
+
+## `02_viability_LFC_replicate_comparison.ipynb`
+
+Pairwise replicate LFC concordance (jointplot + Pearson r) per construct and per gene, across three
+screens in `datasets/viability/processed_NGS_counts/`: A549 CRISPRko, RPE1 CRISPRi, and the HeLa GI
+screen. These files ship with LFC precomputed, so no re-normalization from raw counts happens here.
+
+---
+
+## `03_DKO_predicted_performance.ipynb`
+
+Estimates the **technical** DKO hit rate from single-KO guide reliability (TPR/FPR at a given LFC
+cutoff), assuming the two guides on a construct behave independently. Essentiality ground truth is
+DepMap CRISPR gene effect at `depmap_cutoff = -0.5`.
+
+Not a genetic-interaction or additivity model — it only asks what fraction of DKO constructs would
+register as hits for purely technical reasons.

@@ -57,6 +57,57 @@ Quantifies genetic interaction strength across OPS, Perturb-seq, and viability m
 - GI quantification tables
 - Comparison with literature-curated GI labels
 
+Null model: 100 random triplets of **intergenic controls**, permuted into pseudo A/B/AB combos.
+
+---
+
+## `04_genetic_interaction_quantification_no_viability_interaction_null.ipynb` / `04_genetic_interaction_quantification_olfactory_null.ipynb`
+
+Same raw GI metrics as `04`, differing only in the null distribution the z-scores are computed
+against — the 83 real gene-pair combos with no reported viability interaction, and the olfactory
+receptor pseudogene controls, respectively.
+
+---
+
+## `04B_genetic_interaction_norman_model.ipynb`
+
+Additive model from [Norman et al. 2019](https://github.com/thomasmaxwellnorman/Perturbseq_GI),
+applied in **PC space**: fits `v_AB ≈ c1·v_A + c2·v_B` by OLS across 50 PCs with no intercept (PCs
+are centered on intergenic controls); the GI is the residual. Run over OPS, Perturb-seq, and
+combined embeddings.
+
+---
+
+## `04B_SL_stripplot.py`
+
+**marimo** notebook (not Jupyter — run with `marimo edit`). Interactive stripplots of GI metrics by
+synthetic-lethal category. **Output:** `figures/GI_quantification/`
+
+---
+
+## `04C_construct_target_reproducibility.ipynb`
+
+Reproducibility of GI metrics across the multiple constructs targeting the same gene pair —
+whether a called interaction holds up across guide variants.
+
+---
+
+## `04D_inter_construct_cosine_similarity.ipynb`
+
+Pairwise cosine similarity between per-construct PCA profile vectors (OPS, PS, combined), compared
+across construct categories with Kruskal-Wallis + Holm-corrected pairwise Mann-Whitney U.
+
+**Gotcha:** the `Gene Target Type` labels in this dataset are swapped — `'Combinatorial Target'`
+rows are single-gene constructs and `'Single Gene Target'` rows are the combinations. Disambiguate
+via `df_design['GI_version']` (`A` / `B` / `AB`), never the label.
+
+---
+
+## `04E_compare_GI_null_models.ipynb`
+
+Compares z-scored GI metrics between the intergenic-control null (`04`) and the
+no-viability-interaction null, to show which hit calls are null-model dependent.
+
 ---
 
 ## `04B_genetic_interaction_quantification_per_construct.ipynb`
