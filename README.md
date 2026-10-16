@@ -7,9 +7,23 @@ against its two single knockouts and pooled intergenic controls across three mod
 
 Research code — numbered notebooks and scripts, run interactively. No build or test suite.
 
+## Purpose of this repository
+
+This repo exists primarily to **document the analysis**: it records the notebooks, scripts, and
+parameters used to go from processed data to the results and figures in the paper. It is not a
+self-contained, one-command reproduction package.
+
+The `datasets/` folder includes only small files (library design files, viability count tables,
+GI quantification tables, and similar). The large data needed to run the full analysis — raw and
+processed Perturb-seq data, OPS image features and pipeline outputs, and the merged/combined
+`.h5ad` objects — are too big for GitHub and must be downloaded from their respective data
+repositories (see the paper for links). Place downloaded files in `datasets/` following the paths
+the notebooks expect before running those steps.
+
 ```
 analysis/    numbered pipeline (see analysis/README.md and each subfolder's README)
-datasets/    design files and small derived tables; for large files relating to Perturb-seq and OPS, see the paper for links to the appropriate repositories
+datasets/    design files and small derived tables only; large Perturb-seq and OPS data must be
+             obtained from their respective repositories (see the paper for links)
 figures/     regenerated outputs
 ```
 
